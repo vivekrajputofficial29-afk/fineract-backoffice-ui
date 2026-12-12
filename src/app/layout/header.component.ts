@@ -110,7 +110,7 @@ function localeDate(iso: string | null): string | null {
     TooltipDirective,
     IonPopover,
   ],
-  template: `
+    template: `
     <header class="header" role="banner" [class.searching]="mobileSearchOpen()">
       <div class="logo-section">
         <!--
@@ -133,9 +133,9 @@ function localeDate(iso: string | null): string | null {
           "
         >
           @if (viewport.isMobile() || sidebarService.isCollapsed()) {
-            <ion-icon name="menu-outline"></ion-icon>
+            <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
           } @else {
-            <ion-icon name="chevron-back-outline"></ion-icon>
+            <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
           }
         </button>
         <!--
@@ -165,6 +165,7 @@ function localeDate(iso: string | null): string | null {
         }
       </div>
 
+
       <div class="search-section">
         <ion-searchbar
           class="global-search-field"
@@ -175,6 +176,7 @@ function localeDate(iso: string | null): string | null {
           (ionInput)="onSearchInput($event)"
           (ionBlur)="onSearchBlur()"
         ></ion-searchbar>
+
 
         <!-- Ionic has no autocomplete, so results render as a dropdown under the searchbar. -->
         @if (showResults() && searchResults().length > 0) {
@@ -210,6 +212,7 @@ function localeDate(iso: string | null): string | null {
         }
       </div>
 
+
       @if (viewport.isMobile()) {
         <div class="mobile-actions">
           <button
@@ -220,16 +223,17 @@ function localeDate(iso: string | null): string | null {
               (mobileSearchOpen() ? 'COMMON.CLOSE' : 'COMMON.SEARCH') | appTranslate
             "
           >
-            <ion-icon [name]="mobileSearchOpen() ? 'close-outline' : 'search-outline'"></ion-icon>
+            <ion-icon [name]="mobileSearchOpen() ? 'close-outline' : 'search-outline'" aria-hidden="true"></ion-icon>
           </button>
           <button
             id="header-overflow"
             class="icon-btn"
             [attr.aria-label]="'nav.moreActions' | appTranslate"
           >
-            <ion-icon name="ellipsis-vertical-outline"></ion-icon>
+            <ion-icon name="ellipsis-vertical-outline" aria-hidden="true"></ion-icon>
           </button>
         </div>
+
 
         <!--
           Everything the wide header shows in a row lives here instead. Same template, so a
@@ -249,12 +253,14 @@ function localeDate(iso: string | null): string | null {
         </ion-popover>
       }
 
+
       <div class="header-actions">
         @if (!viewport.isMobile()) {
           <ng-container *ngTemplateOutlet="headerActions"></ng-container>
         }
       </div>
     </header>
+
 
     <ng-template #headerActions>
       <div class="system-info">
@@ -272,6 +278,7 @@ function localeDate(iso: string | null): string | null {
         </div>
       </div>
 
+
       <button
         class="theme-toggle-btn"
         (click)="themeService.toggleDarkMode()"
@@ -279,11 +286,12 @@ function localeDate(iso: string | null): string | null {
         [attr.aria-label]="'COMMON.TOGGLE_THEME' | appTranslate"
       >
         @if (themeService.isDarkMode()) {
-          <ion-icon name="sunny-outline"></ion-icon>
+          <ion-icon name="sunny-outline" aria-hidden="true"></ion-icon>
         } @else {
-          <ion-icon name="moon-outline"></ion-icon>
+          <ion-icon name="moon-outline" aria-hidden="true"></ion-icon>
         }
       </button>
+
 
       <!-- Described, not labelled: an aria-label would replace the visible "Guide" as the
            accessible name, which breaks WCAG 2.5.3 Label in Name for voice input. -->
@@ -292,10 +300,12 @@ function localeDate(iso: string | null): string | null {
         {{ 'GUIDE.OPEN_SHORT' | appTranslate }}
       </button>
 
+
       <div class="user-info">
         <span class="username">{{ authService.username() }}</span>
         <span class="office">{{ authService.officeName() }}</span>
       </div>
+
 
       <select
         id="lang-select"
@@ -319,6 +329,7 @@ function localeDate(iso: string | null): string | null {
           {{ 'app.language.es' | appTranslate }}
         </option>
       </select>
+
 
       <button class="logout-btn" (click)="logout()" [attr.aria-label]="'app.logout' | appTranslate">
         {{ 'app.logout' | appTranslate }}
